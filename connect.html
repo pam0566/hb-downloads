@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><title>Finish connecting: HB-Downloads</title>
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:42rem;margin:2.5rem auto;padding:0 1rem;color:#222}label{display:block;margin-top:1rem;font-weight:600}input{width:100%;font:15px monospace;padding:.5rem;box-sizing:border-box}</style></head><body>
+<h1>Finish connecting HB-Downloads</h1>
+<p id="msg">Nothing to show. This page is only used right after a Storage Solution LLC administrator clicks Connect in QuickBooks.</p>
+<div id="vals" hidden><label>Code<input id="code" readonly></label><label>Company number<input id="realm" readonly></label><label>Check value<input id="state" readonly></label></div>
+<script>
+(function(){var p=new URLSearchParams(location.search),m=document.getElementById('msg');
+if(p.get('error')){m.textContent='QuickBooks did not connect. Close this page and start again.'}
+else if(p.get('code')){m.textContent='Copy these three values into the QBO connect form in GitHub within a few minutes. They work once and are not saved on this page.';
+document.getElementById('code').value=p.get('code');document.getElementById('realm').value=p.get('realmId')||'';document.getElementById('state').value=p.get('state')||'';document.getElementById('vals').hidden=false}
+history.replaceState(null,'',location.pathname)})();
+</script></body></html>
